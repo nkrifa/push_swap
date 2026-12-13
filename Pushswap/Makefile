@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
+#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/13 17:37:16 by nkrifa           ###   ########.fr        #
+#    Updated: 2026/12/13 19:58:32 by colinelaure      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
