@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa and colauren                        +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/13 18:33:53 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/13 19:51:51 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <stdarg.h>
 # include <stdlib.h>
 # include "ft_printf.h"
-# include "ft_printf.h"
+# include "libft.h"
 
 
 typedef struct s_list
@@ -28,7 +28,8 @@ typedef struct s_list
 	struct s_list	*next;
 }	t_list;
 
-// fonctions
+int ft_check(va_list ap);
+
 
 #endif
 
