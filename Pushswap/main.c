@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:21:05 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/13 19:58:36 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/13 20:22:15 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,29 @@
 int	main(int ac, char **av)
 {
     int i = 0;
-    va_list	ap;
 
     if (ac <= 3)
     {
         ft_putstr_fd("Error\n", 2);
         return(0);
     }
-    va_start(ap, av[1]);
-    ft_check(ap)
-    va_end(ap);
+    if (ft_check(av[1]) == 1)
+    {
+        sort_simple()
+    }
+    if (ft_check(av[1]) == 2)
+    {
+        sort_medium()
+    }
+    if (ft_check(av[1]) == 3)
+    {
+        sort_complex()
+    }
+    if (ft_check(av[1]) == 4)
+    {
+        sort_adaptative()
+    }
+    
 
     // ________________
     //      Colonnnes
