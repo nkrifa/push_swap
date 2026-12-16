@@ -1,28 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_2.c                                        :+:      :+:    :+:   */
+/*   parsing_options.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 19:17:06 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 20:40:40 by nkrifa           ###   ########.fr       */
+/*   Created: 2026/12/13 19:18:06 by colinelaure       #+#    #+#             */
+/*   Updated: 2026/12/16 20:27:24 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push.h"
-
-void	ft_error(t_pile **a, char **params, char *str)
-{
-	if (a != NULL)
-		ft_pileclear(a);
-	if (params != NULL)
-		ft_free_tab(params);
-	if (str != NULL)
-		free(str);
-	ft_putstr_fd("Error\n", 2);
-	exit(EXIT_FAILURE);
-}
 
 void	ft_parsing(char **params, t_pile **a, t_algo *algo)
 {

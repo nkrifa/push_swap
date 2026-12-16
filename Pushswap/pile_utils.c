@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_3.c                                        :+:      :+:    :+:   */
+/*   pile_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -12,23 +12,16 @@
 
 #include "push.h"
 
-void	ft_check_duplicates(char **params, t_pile **a)
+t_pile	*ft_pilenew(int value)
 {
-	t_pile	*current;
-	t_pile	*tmp;
+	t_pile	*new;
 
-	current = *a;
-	while (current)
-	{
-		tmp = current->next;
-		while (tmp)
-		{
-			if (tmp->value == current->value)
-				ft_error(a, params, NULL);
-			tmp = tmp->next;
-		}
-		current = current->next;
-	}
+	new = malloc(sizeof(t_pile));
+	if (!new)
+		return (NULL);
+	new->next = 0;
+	new->value = value;
+	return (new);
 }
 
 void	ft_pileadd_back(t_pile **a, t_pile *new)
@@ -48,14 +41,16 @@ void	ft_pileadd_back(t_pile **a, t_pile *new)
 	tmp->next = new;
 }
 
-t_pile	*ft_pilenew(int value)
+void	ft_pileclear(t_pile **lst)
 {
-	t_pile	*new;
+	t_pile	*tmp;
 
-	new = malloc(sizeof(t_pile));
-	if (!new)
-		return (NULL);
-	new->next = 0;
-	new->value = value;
-	return (new);
+	if (!lst)
+		return ;
+	while ((*lst))
+	{
+		tmp = (*lst)->next;
+		free(*lst);
+		(*lst) = tmp;
+	}
 }

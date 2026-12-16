@@ -27,10 +27,11 @@ INCLUDES	= -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
 
 SRCS		= main.c \
 			  sort.c \
-			  parsing_0.c \
-			  parsing_1.c \
-			  parsing_2.c \
-			  parsing_3.c \
+			  errors.c \
+			  parsing_options.c \
+			  parsing_numbers.c \
+			  parsing_join.c \
+			  pile_utils.c \
 			  debug.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \

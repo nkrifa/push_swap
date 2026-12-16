@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 20:53:39 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 21:52:57 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void	ft_parse_numbers(char **params, t_pile **a);
 int		ft_check_number(char *nbr);
 long	ft_atol(char *nbr);
 void	ft_check_duplicates(char **params, t_pile **a);
+char	*ft_join_in_one(char **params, int start);
 
 t_pile	*ft_pilenew(int value);
 void	ft_pileadd_back(t_pile **a, t_pile *new);

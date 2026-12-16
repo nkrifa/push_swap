@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_0.c                                        :+:      :+:    :+:   */
+/*   errors.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -11,6 +11,18 @@
 /* ************************************************************************** */
 
 #include "push.h"
+
+void	ft_error(t_pile **a, char **params, char *str)
+{
+	if (a != NULL)
+		ft_pileclear(a);
+	if (params != NULL)
+		ft_free_tab(params);
+	if (str != NULL)
+		free(str);
+	ft_putstr_fd("Error\n", 2);
+	exit(EXIT_FAILURE);
+}
 
 void	ft_free_tab(char **av)
 {
@@ -49,41 +61,4 @@ char	**ft_copy_without_first(char **av, int ac)
 		j++;
 	}
 	return (dest);
-}
-
-void	ft_pileclear(t_pile **lst)
-{
-	t_pile	*tmp;
-
-	if (!lst)
-		return ;
-	while ((*lst))
-	{
-		tmp = (*lst)->next;
-		free(*lst);
-		(*lst) = tmp;
-	}
-}
-
-long	ft_atol(char *nbr)
-{
-	long	n;
-	int		signe;
-	long	i;
-
-	i = 0;
-	n = 0;
-	signe = 1;
-	if (nbr[i] == '-' || nbr[i] == '+')
-	{
-		if (nbr[i] == '-')
-			signe *= -1;
-		i++;
-	}
-	while (nbr[i] && ft_isdigit(nbr[i]) && n <= (long)INT_MAX + 1)
-	{
-		n = (n * 10) + (nbr[i] - '0');
-		i++;
-	}
-	return (n * signe);
 }
