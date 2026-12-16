@@ -31,6 +31,7 @@ SRCS		= main.c \
 			  parsing_1.c \
 			  parsing_2.c \
 			  parsing_3.c \
+			  debug.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c
