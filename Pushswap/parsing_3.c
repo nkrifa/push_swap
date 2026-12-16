@@ -6,13 +6,13 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:20:15 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 20:29:12 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 20:41:01 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push.h"
 
-void	ft_check_duplicates(t_pile **a)
+void	ft_check_duplicates(char **params, t_pile **a)
 {
 	t_pile	*current;
 	t_pile	*tmp;
@@ -24,7 +24,7 @@ void	ft_check_duplicates(t_pile **a)
 		while (tmp)
 		{
 			if (tmp->value == current->value)
-				ft_error(a, NULL, NULL);
+				ft_error(a, params, NULL);
 			tmp = tmp->next;
 		}
 		current = current->next;
