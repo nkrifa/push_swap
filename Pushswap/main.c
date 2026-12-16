@@ -14,30 +14,20 @@
 
 int	main(int ac, char **av)
 {
-    int i = 0;
+    t_algo  algo;
+    t_list  *a;
+    t_list  *b;
 
     if (ac <= 3)
     {
         ft_putstr_fd("Error\n", 2);
         return(0);
     }
-    if (ft_check(av[1]) == 1)
-    {
-        sort_simple()
-    }
-    if (ft_check(av[1]) == 2)
-    {
-        sort_medium()
-    }
-    if (ft_check(av[1]) == 3)
-    {
-        sort_complex()
-    }
-    if (ft_check(av[1]) == 4)
-    {
-        sort_adaptative()
-    }
-    
+    algo = ft_check_algo_complexity(av);
+    a = NULL;
+    b = NULL;
+    run_sort(&a, &b, algo);
+
 
     // ________________
     //      Colonnnes
