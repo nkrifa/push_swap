@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing_utils.c                                    :+:      :+:    :+:   */
+/*   parsing_0.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 15:26:13 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 17:36:39 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 19:21:18 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,18 +44,11 @@ char	**ft_copy_without_first(char **av, int ac)
 		{
 			ft_free_tab(dest);
 			return (NULL);
-		}	
+		}
 		i++;
 		j++;
 	}
 	return (dest);
-}
-
-static void	ft_piledelone(t_pile *lst)
-{
-	if (!lst)
-		return ;
-	free(lst);
 }
 
 void	ft_pileclear(t_pile **lst)
@@ -67,8 +60,30 @@ void	ft_pileclear(t_pile **lst)
 	while ((*lst))
 	{
 		tmp = (*lst)->next;
-		ft_piledelone(*lst);
+		free(*lst);
 		(*lst) = tmp;
 	}
 }
 
+long	ft_atol(char *nbr)
+{
+	long	n;
+	int		signe;
+	long	i;
+
+	i = 0;
+	n = 0;
+	signe = 1;
+	if (nbr[i] == '-' || nbr[i] == '+')
+	{
+		if (nbr[i] == '-')
+			signe *= -1;
+		i++;
+	}
+	while (nbr[i] && ft_isdigit(nbr[i]) && n <= (long)INT_MAX + 1)
+	{
+		n = (n * 10) + (nbr[i] - '0');
+		i++;
+	}
+	return (n * signe);
+}

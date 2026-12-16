@@ -6,7 +6,7 @@
 #    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/16 15:56:15 by nkrifa           ###   ########.fr        #
+#    Updated: 2026/12/16 19:20:53 by nkrifa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,8 +27,9 @@ INCLUDES	= -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
 
 SRCS		= main.c \
 			  sort.c \
-			  parsing.c \
-			  parsing_utils.c \
+			  parsing_0.c \
+			  parsing_1.c \
+			  parsing_2.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c

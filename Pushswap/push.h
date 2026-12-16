@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 17:38:48 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 17:55:35 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,11 @@
 # include <stddef.h>
 # include <stdarg.h>
 # include <stdlib.h>
+# include <limits.h>
 # include "ft_printf.h"
 # include "libft.h"
 
-typedef struct	s_pile
+typedef struct s_pile
 {
 	int				value;
 	struct s_pile	*next;
@@ -41,10 +42,11 @@ typedef void	(*t_sort)(t_pile **a, t_pile **b);
 void	ft_free_tab(char **av);
 char	**ft_copy_without_first(char **av, int ac);
 void	ft_pileclear(t_pile **lst);
+long	ft_atol(char *nbr);
 
-void  	ft_parsing(char **params, t_pile **a, t_algo *algo);
-int     ft_check_algo_complexity(char **params, int	bench_bool);
-void    ft_error(t_pile **a, char **params, char *str);
+void	ft_parsing(char **params, t_pile **a, t_algo *algo);
+int		ft_check_algo_complexity(char **params, int bench_bool);
+void	ft_error(t_pile **a, char **params, char *str);
 int		ft_check_bench(char **params);
 int		ft_check_number(char *nbr);
 int		ft_check_options(char **params);
@@ -56,6 +58,4 @@ void	sort_medium(t_pile **a, t_pile **b);
 void	sort_complex(t_pile **a, t_pile **b);
 void	sort_adaptive(t_pile **a, t_pile **b);
 
-
 #endif
-
