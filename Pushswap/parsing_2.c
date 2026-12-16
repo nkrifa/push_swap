@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 19:17:06 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 19:35:28 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 20:21:19 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ void	ft_parsing(char **params, t_pile **a, t_algo *algo)
 
 	bench_bool = ft_check_bench(params);
 	*algo = ft_check_algo_complexity(params, bench_bool);
-	*a = ft_parse_numbers(params);
+	ft_parse_numbers(params, a);
+	ft_check_duplicates(a);
 }
 
 int	ft_check_bench(char **params)

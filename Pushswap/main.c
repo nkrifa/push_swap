@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:26 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 19:27:37 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 20:19:08 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,14 @@ int	main(int ac, char **av)
 
 	if (ac == 1)
 		return (0);
+	a = NULL;
+	b = NULL;
 	params = ft_copy_without_first(av, ac);
 	ft_parsing(params, &a, &algo);
-	b = NULL;
 	run_sort(&a, &b, algo);
 	ft_free_tab(params);
+	ft_pileclear(&a);
+	ft_pileclear(&b);
 }
 
 	// ________________
