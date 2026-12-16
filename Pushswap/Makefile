@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
+#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/13 20:22:16 by colinelaure      ###   ########.fr        #
+#    Updated: 2026/12/16 15:56:15 by nkrifa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,9 +16,9 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 RM			= rm -f
 
-LIBFT_DIR	= Libft
-PRINTF_DIR	= Printf
-GNL_DIR		= Gnl
+LIBFT_DIR	= ../Libft
+PRINTF_DIR	= ../Printf
+GNL_DIR		= ../Gnl
 
 LIBFT		= $(LIBFT_DIR)/libft.a
 PRINTF		= $(PRINTF_DIR)/libftprintf.a
@@ -26,7 +26,9 @@ PRINTF		= $(PRINTF_DIR)/libftprintf.a
 INCLUDES	= -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
 
 SRCS		= main.c \
-			  sort.c
+			  sort.c \
+			  parsing.c \
+			  parsing_utils.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/13 20:22:18 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/16 17:38:48 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,25 @@ typedef enum e_algo
 	ALGO_COUNT
 }	t_algo;
 
-typedef void	(*t_sort)(t_list **a, t_list **b);
+typedef void	(*t_sort)(t_pile **a, t_pile **b);
 
-int     ft_check_algo_complexity(char **av, int position);
+void	ft_free_tab(char **av);
+char	**ft_copy_without_first(char **av, int ac);
+void	ft_pileclear(t_pile **lst);
 
-void	run_sort(t_list **a, t_list **b, t_algo algo);
-void	sort_simple(t_list **a, t_list **b);
-void	sort_medium(t_list **a, t_list **b);
-void	sort_complex(t_list **a, t_list **b);
-void	sort_adaptive(t_list **a, t_list **b);
+void  	ft_parsing(char **params, t_pile **a, t_algo *algo);
+int     ft_check_algo_complexity(char **params, int	bench_bool);
+void    ft_error(t_pile **a, char **params, char *str);
+int		ft_check_bench(char **params);
+int		ft_check_number(char *nbr);
+int		ft_check_options(char **params);
+t_pile	*ft_parse_numbers(char **params);
+
+void	run_sort(t_pile **a, t_pile **b, t_algo algo);
+void	sort_simple(t_pile **a, t_pile **b);
+void	sort_medium(t_pile **a, t_pile **b);
+void	sort_complex(t_pile **a, t_pile **b);
+void	sort_adaptive(t_pile **a, t_pile **b);
 
 
 #endif
