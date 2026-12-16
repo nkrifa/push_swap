@@ -6,7 +6,7 @@
 #    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/16 19:20:53 by nkrifa           ###   ########.fr        #
+#    Updated: 2026/12/16 20:28:39 by nkrifa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,6 +30,7 @@ SRCS		= main.c \
 			  parsing_0.c \
 			  parsing_1.c \
 			  parsing_2.c \
+			  parsing_3.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c

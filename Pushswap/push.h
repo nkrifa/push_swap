@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 17:55:35 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 20:16:22 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,11 @@ void	ft_error(t_pile **a, char **params, char *str);
 int		ft_check_bench(char **params);
 int		ft_check_number(char *nbr);
 int		ft_check_options(char **params);
-t_pile	*ft_parse_numbers(char **params);
+void	ft_parse_numbers(char **params, t_pile **a);
+
+void	ft_check_duplicates(t_pile **a);
+void	ft_pileadd_back(t_pile **a, t_pile *new);
+t_pile	*ft_pilenew(int value);
 
 void	run_sort(t_pile **a, t_pile **b, t_algo algo);
 void	sort_simple(t_pile **a, t_pile **b);

@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 19:18:06 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/16 19:30:30 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/16 20:27:24 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,29 +88,30 @@ char	*ft_join_in_one(char **params, int start)
 	return (res);
 }
 
-t_pile	*ft_parse_numbers(char **params)
+void	ft_parse_numbers(char **params, t_pile **a)
 {
 	int		i;
 	char	**parse;
 	char	*tmp;
-	t_pile	*a;
+	t_pile	*new;
 
-	a = NULL;
 	i = ft_check_options(params);
 	tmp = ft_join_in_one(params, i);
 	if (!tmp)
-		return (NULL);
+		return ;
 	parse = ft_split(tmp, ' ');
 	if (!parse || !*parse)
-		ft_error(&a, parse, tmp);
+		ft_error(a, parse, tmp);
 	i = 0;
 	while (parse[i])
 	{
 		if (!ft_check_number(parse[i]))
-			ft_error(&a, parse, tmp);
-		i++;
+			ft_error(a, parse, tmp);
+		new = ft_pilenew(ft_atol(parse[i++]));
+		if (!new)
+			ft_error(a, parse, tmp);
+		ft_pileadd_back(a, new);
 	}
 	free(tmp);
 	ft_free_tab(parse);
-	return (a);
 }
