@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 21:52:57 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/18 01:07:42 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,15 @@ void	sort_adaptive(t_pile **a, t_pile **b);
 
 //  ---------- debug (a retirer avant le rendu) ----------
 void	ft_debug_print(t_pile *a, t_algo algo, int bench);
+
+void	swap_col(t_pile **col);
+void	swap_both(t_pile **a, t_pile **b);
+void	push_a(t_pile **a, t_pile **b);
+void	push_b(t_pile **a, t_pile **b);
+void	rotate_b(t_pile **b);
+void	rotate_a(t_pile **a);
+void	rotate_both(t_pile **a, t_pile **b);
+void	reverse_rotate_col(t_pile **col, char *str);
+void	reverse_rotate_both(t_pile **a, t_pile **b);
 
 #endif

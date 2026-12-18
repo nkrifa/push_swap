@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
+#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/16 20:28:39 by nkrifa           ###   ########.fr        #
+#    Updated: 2026/12/18 01:19:13 by colinelaure      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,6 +33,7 @@ SRCS		= main.c \
 			  parsing_join.c \
 			  pile_utils.c \
 			  debug.c \
+			  operations.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c
