@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 01:17:17 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/18 18:51:08 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,39 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 	sorts[algo](a, b);
 }
 
+void	index_pile(t_pile *pile )
+{
+	t_pile *cur;
+	t_pile *tmp;
+	int i;
+
+	cur = pile;
+	while (cur)
+	{
+		i = 0;
+		tmp = pile;
+		while(tmp)
+		{
+			if(tmp->value < cur->value)
+				i++;
+			tmp = tmp->next;
+		}
+		cur->inndex = i;
+		cur = cur->next;		
+	}
+	
+int		is_sorted(t_pile *pile)
+	{
+		while(pile && pile->next)
+		{
+			if(pile > pile->next)
+				return(0);
+			pile = pile->next;
+		}
+	return(1);
+	}
+}
+
 // --- A CODER : chaque fonction trie a en affichant les operations
 
 void	sort_simple(t_pile **a, t_pile **b)
@@ -108,8 +141,26 @@ void	sort_medium(t_pile **a, t_pile **b)
 
 void	sort_complex(t_pile **a, t_pile **b)
 {
-	(void)a;
-	(void)b;
+	int bit = 0;
+	int size = 0;
+	
+	while(!is_sorted(*a))
+	{
+		size = pile_size(*a);
+		while(size > 0)
+		{
+			if (((*a)->index >> bit) & 1)
+				rotate_a(a);
+			else
+				push_b(a, b);
+			size--;
+		}
+		while(*b)
+		{
+			push_a(a, b);	
+		}
+		bit += 1;
+	}
 }
 
 void	sort_adaptive(t_pile **a, t_pile **b)
