@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:26 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 20:57:00 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/18 01:08:10 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	main(int ac, char **av)
 	b = NULL;
 	params = ft_copy_without_first(av, ac);
 	ft_parsing(params, &a, &algo);
-	ft_debug_print(a, algo, ft_check_bench(params));
+	// ft_debug_print(a, algo, ft_check_bench(params));
 	run_sort(&a, &b, algo);
 	ft_free_tab(params);
 	ft_pileclear(&a);
