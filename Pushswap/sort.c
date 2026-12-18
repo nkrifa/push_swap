@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 18:51:08 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/18 20:42:19 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ void	index_pile(t_pile *pile )
 				i++;
 			tmp = tmp->next;
 		}
-		cur->inndex = i;
+		cur->index = i;
 		cur = cur->next;		
 	}
 	
@@ -144,7 +144,8 @@ void	sort_complex(t_pile **a, t_pile **b)
 	int bit = 0;
 	int size = 0;
 	
-	while(!is_sorted(*a))
+	while(!is_sorted(t_pile *pile)
+(*a))
 	{
 		size = pile_size(*a);
 		while(size > 0)
