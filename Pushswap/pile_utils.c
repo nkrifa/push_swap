@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pile_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:20:15 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 20:41:01 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/18 17:48:17 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ t_pile	*ft_pilenew(int value)
 		return (NULL);
 	new->next = 0;
 	new->value = value;
+	new->index = 0;
 	return (new);
 }
 

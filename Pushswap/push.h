@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 01:07:42 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/18 17:45:09 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 typedef struct s_pile
 {
 	int				value;
+	int				index;
 	struct s_pile	*next;
 }	t_pile;
 
