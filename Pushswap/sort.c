@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 20:42:19 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/18 20:55:39 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 
 	if (algo < SIMPLE || algo >= ALGO_COUNT)
 		return ;
+	index_pile(*a);
 	sorts[SIMPLE] = sort_simple;
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;
@@ -83,18 +84,19 @@ void	index_pile(t_pile *pile )
 		cur->index = i;
 		cur = cur->next;		
 	}
+}
 	
 int		is_sorted(t_pile *pile)
-	{
+{
 		while(pile && pile->next)
 		{
-			if(pile > pile->next)
+			if(pile->value > pile->next->value)
 				return(0);
 			pile = pile->next;
 		}
 	return(1);
-	}
 }
+
 
 // --- A CODER : chaque fonction trie a en affichant les operations
 
@@ -144,8 +146,7 @@ void	sort_complex(t_pile **a, t_pile **b)
 	int bit = 0;
 	int size = 0;
 	
-	while(!is_sorted(t_pile *pile)
-(*a))
+	while(!is_sorted(*a))
 	{
 		size = pile_size(*a);
 		while(size > 0)
