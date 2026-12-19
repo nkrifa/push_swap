@@ -62,6 +62,7 @@ void	push_back_max(t_pile **a, t_pile **b, t_bench *bench)
 
 void	sort_medium(t_pile **a, t_pile **b, t_bench *bench)
 {
+	bench->strategy = "Medium / O(n√n)";
 	if (pile_size(*a) <= 3)
 	{
 		sort_simple(a, b, bench);

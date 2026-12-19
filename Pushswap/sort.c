@@ -12,13 +12,26 @@
 
 #include "push.h"
 
+static void ft_strategy(t_algo algo, t_bench *bench)
+{
+	if (algo == SIMPLE)
+		bench->strategy = "Simple / O(n^2)";
+	else if (algo == MEDIUM)
+		bench->strategy = "Medium / O(n√n)";
+	else if (algo == COMPLEX)
+		bench->strategy = "Complex / O(n log n)";
+	else
+		bench->strategy = "Adaptive / O(n^2)";
+}
+
+
 void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 {
 	t_sort	sorts[ALGO_COUNT];
 
 	if (algo < SIMPLE || algo >= ALGO_COUNT || is_sorted(*a))
 		return ;
-	index_pile(*a);
+	ft_strategy(algo, bench);
 	if (pile_size(*a) <= 3)
 	{
 		ft_sort_three(a, bench);
@@ -76,6 +89,9 @@ void	sort_complex(t_pile **a, t_pile **b, t_bench *bench)
 
 	size = 0;
 	bit = 0;
+
+	bench->strategy = "Complex / O(n log n)";
+	
 	while (!is_sorted(*a))
 	{
 		size = pile_size(*a);
@@ -99,7 +115,13 @@ void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench)
 
 	size = pile_size(*a);
 	if (size <= 15)
+	{
 		sort_simple(a, b, bench);
+		bench->strategy = "Adaptive / O(n^2)";
+	}
 	else
+	{
 		sort_medium(a, b, bench);
+		bench->strategy = "Adaptive / O(n√n)";
+	}
 }

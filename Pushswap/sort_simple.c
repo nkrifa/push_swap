@@ -31,6 +31,7 @@ void	sort_simple(t_pile **a, t_pile **b, t_bench *bench)
 	int		min;
 	int		min_pos;
 
+	bench->strategy = "Simple / O(n^2)";
 	while (*a)
 	{
 		if (is_sorted(*a))

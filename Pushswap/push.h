@@ -84,6 +84,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench);
 void	index_pile(t_pile *pile);
 int		is_sorted(t_pile *pile);
 double	ft_disorder(t_pile *pile);
+void	print_bench(t_bench *bench, double disorder);
 void	sort_complex(t_pile **a, t_pile **b, t_bench *bench);
 void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench);
 

@@ -31,6 +31,9 @@ int	main(int ac, char **av)
 	disorder = ft_disorder(a);
 	(void)disorder;
 	run_sort(&a, &b, algo, &bench);
+	if (ft_check_bench(params))
+		print_bench(&bench, disorder);
+		
 	ft_free_tab(params);
 	ft_pileclear(&a);
 	ft_pileclear(&b);
