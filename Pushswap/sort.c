@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 14:15:12 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 14:48:13 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,16 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 	if (algo < SIMPLE || algo >= ALGO_COUNT || is_sorted(*a))
 		return ;
 	index_pile(*a);
+	if (pile_size(*a) <= 3)
+	{
+		ft_sort_three(a);
+		return ;
+	}
+	if (pile_size(*a) <= 5)
+	{
+		ft_sort_five(a, b);
+		return ;
+	}
 	sorts[SIMPLE] = sort_simple;
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;

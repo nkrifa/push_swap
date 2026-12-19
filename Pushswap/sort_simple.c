@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:12:01 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 14:07:46 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 14:43:27 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,11 @@ void	sort_simple(t_pile **a, t_pile **b)
 	{
 		if (is_sorted(*a))
 			break ;
+		if (pile_size(*a) <= 5)
+		{
+			ft_sort_five(a, b);
+			break ;
+		}
 		min = find_min(*a);
 		min_pos = ft_position_value(*a, min);
 		bring_to_top(a, min_pos, "ra\n", "rra\n");
