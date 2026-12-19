@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:32 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:56:40 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ typedef struct s_bench
 	int		total;
 	char	*strategy;
 }	t_bench;
-
 
 typedef enum e_algo
 {
@@ -90,7 +89,7 @@ void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench);
 
 void	bring_to_top(t_pile **pile, int pos, char *r, char *rr, t_bench *bench);
 int		ft_position_index(t_pile *pile, int index);
-int		ft_position_value(t_pile *pile, int min);
+int		ft_position_val(t_pile *pile, int min);
 void	ft_sort_three(t_pile **a, t_bench *bench);
 void	ft_sort_five(t_pile **a, t_pile **b, t_bench *bench);
 

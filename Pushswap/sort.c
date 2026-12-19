@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:38 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:54:18 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,13 +82,13 @@ void	sort_complex(t_pile **a, t_pile **b, t_bench *bench)
 		while (size > 0)
 		{
 			if (((*a)->index >> bit) & 1)
-				rotate_pile(a, "ra\n", bench);
+				rotate_pile(a, "ra", bench);
 			else
-				push_pile(b, a, "pb\n", bench);
+				push_pile(b, a, "pb", bench);
 			size--;
 		}
 		while (*b)
-			push_pile(a, b, "pa\n", bench);
+			push_pile(a, b, "pa", bench);
 		bit += 1;
 	}
 }

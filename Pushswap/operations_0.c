@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_0.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:21 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:22 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:53:06 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	rotate_both(t_pile **a, t_pile **b, t_bench *bench)
 {
 	rotate_pile(a, "", bench);
 	rotate_pile(b, "", bench);
-	print_op("rr\n", bench);
+	print_op("rr", bench);
 }
 
 void	reverse_rotate_pile(t_pile **pile, char *str, t_bench *bench)
@@ -45,7 +45,7 @@ void	reverse_rotate_both(t_pile **a, t_pile **b, t_bench *bench)
 {
 	reverse_rotate_pile(a, "", bench);
 	reverse_rotate_pile(b, "", bench);
-	print_op(("rrr\n"), bench);
+	print_op(("rrr"), bench);
 }
 
 void	ft_pileadd_front(t_pile **pile, t_pile *new)
