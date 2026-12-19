@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:07:14 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:35 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 21:52:27 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,7 @@ void	push_back_max(t_pile **a, t_pile **b, t_bench *bench)
 
 void	sort_medium(t_pile **a, t_pile **b, t_bench *bench)
 {
+	bench->strategy = "Medium / O(n√n)";
 	if (pile_size(*a) <= 3)
 	{
 		sort_simple(a, b, bench);

@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:12:01 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:37 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 21:50:49 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	sort_simple(t_pile **a, t_pile **b, t_bench *bench)
 	int		min;
 	int		min_pos;
 
+	bench->strategy = "Simple / O(n^2)";
 	while (*a)
 	{
 		if (is_sorted(*a))

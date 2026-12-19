@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:38 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 21:56:05 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,9 @@ void	sort_complex(t_pile **a, t_pile **b, t_bench *bench)
 
 	size = 0;
 	bit = 0;
+
+	bench->strategy = "Complex / O(n log n)";
+	
 	while (!is_sorted(*a))
 	{
 		size = pile_size(*a);
@@ -99,7 +102,13 @@ void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench)
 
 	size = pile_size(*a);
 	if (size <= 15)
+	{
 		sort_simple(a, b, bench);
+		bench->strategy = "Adaptive / O(n^2)";
+	}
 	else
+	{
 		sort_medium(a, b, bench);
+		bench->strategy = "Adaptive / O(n√n)";
+	}
 }
