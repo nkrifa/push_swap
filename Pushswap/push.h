@@ -70,6 +70,8 @@ int		find_min(t_pile *pile);
 int		ft_position_value(t_pile *pile, int min);
 int		ft_position_index(t_pile *pile, int index);
 void	bring_to_top(t_pile **pile, int pos, char *r, char *rr);
+void	ft_sort_three(t_pile **a);
+void	ft_sort_five(t_pile **a, t_pile **b);
 int		ft_sqrt(int n);
 int		chunk_size(int size);
 void	push_chunks(t_pile **a, t_pile **b);
