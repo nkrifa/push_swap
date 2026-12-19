@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 13:13:49 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 14:15:12 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 {
 	t_sort	sorts[ALGO_COUNT];
 
-	if (algo < SIMPLE || algo >= ALGO_COUNT)
+	if (algo < SIMPLE || algo >= ALGO_COUNT || is_sorted(*a))
 		return ;
 	index_pile(*a);
 	sorts[SIMPLE] = sort_simple;

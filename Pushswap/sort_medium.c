@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:07:14 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 13:11:05 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 13:32:01 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ void	push_chunks(t_pile **a, t_pile **b)
 		if ((*a)->index <= pushed)
 		{
 			push_col(b, a, "pb\n");
-			rotate_col(b, "rb\n");
+			if ((*b)->next)
+				rotate_col(b, "rb\n");
 			pushed++;
 		}
 		else if ((*a)->index <= pushed + chunk)

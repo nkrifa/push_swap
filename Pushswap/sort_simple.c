@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:12:01 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 13:13:38 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 14:07:46 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,19 +30,14 @@ void	sort_simple(t_pile **a, t_pile **b)
 {
 	int		min;
 	int		min_pos;
-	int		size;
 
 	while (*a)
 	{
-		size = pile_size(*a);
+		if (is_sorted(*a))
+			break ;
 		min = find_min(*a);
 		min_pos = ft_position_value(*a, min);
-		if (min_pos <= size / 2)
-			while (min_pos-- > 0)
-				rotate_col(a, "ra\n");
-		else
-			while (min_pos++ < size)
-				reverse_rotate_col(a, "rra\n");
+		bring_to_top(a, min_pos, "ra\n", "rra\n");
 		push_b(a, b);
 	}
 	while (*b)
