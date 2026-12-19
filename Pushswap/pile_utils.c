@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pile_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 20:20:15 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 17:48:17 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 12:01:13 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,17 @@ void	ft_pileclear(t_pile **lst)
 		free(*lst);
 		(*lst) = tmp;
 	}
+}
+
+int	pile_size(t_pile *pile)
+{
+	int	i;
+
+	i = 0;
+	while (pile)
+	{
+		pile = pile->next;
+		i++;
+	}
+	return (i);
 }

@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:21 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/19 04:55:34 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 05:11:01 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,14 @@ void	ft_pileadd_front(t_pile **col, t_pile *new)
 	*col = new;
 }
 
+void	push_col(t_pile **dest, t_pile **src, char *str)
+{
+	if (!*src)
+		return ;
+	ft_pileadd_front(dest, ft_pile_pop(src));
+	ft_printf("%s", str);
+}
+
 void	push_a(t_pile **a, t_pile **b)
 {
 	if (!*b)
@@ -92,8 +100,8 @@ void	rotate_a(t_pile **a)
 
 void	rotate_both(t_pile **a, t_pile **b)
 {
-	rotate_a(a);
-	rotate_b(b);
+	rotate_col(a, "");
+	rotate_col(b, "");
 }
 
 void	reverse_rotate_col(t_pile **col, char *str)

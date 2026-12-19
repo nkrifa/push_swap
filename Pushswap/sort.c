@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 04:54:02 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 12:57:54 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,7 @@
 // Appelle la strategie choisie grace a un tableau de pointeurs de fonction.
 // L'indice du tableau est la valeur de l'enum t_algo :
 
-int	pile_size(t_pile *pile)
-{
-	int	i;
-
-	i = 0;
-	while (pile)
-	{
-		pile = pile->next;
-		i++;
-	}
-	return (i);
-}
-
-int	ft_position(t_pile *pile, int min)
+int	ft_position_value(t_pile *pile, int min)
 {
 	int	pos;
 
@@ -39,6 +26,88 @@ int	ft_position(t_pile *pile, int min)
 		pile = pile->next;
 	}
 	return (pos);
+}
+
+int	ft_position_index(t_pile *pile, int index)
+{
+	int	pos;
+
+	pos = 0;
+	while (pile && pile->index != index)
+	{
+		pos++;
+		pile = pile->next;
+	}
+	return (pos);
+}
+
+void	bring_to_top(t_pile **pile, int pos, char *r, char *rr)
+{
+	int		size;
+
+	size = pile_size(*pile);
+	if (pos <= size / 2)
+	{
+		while (pos-- > 0)
+			rotate_col(pile, r);
+	}
+	else
+	{
+		while (pos++ < size)
+			reverse_rotate_col(pile, rr);
+	}
+}
+
+int	ft_sqrt(int n)
+{
+	int		i;
+
+	i = 1;
+	while ((i + 1) * (i + 1) <= n)
+		i++;
+	return (i);
+}
+
+int	chunk_size(int size)
+{
+	return (ft_sqrt(size) * 3 / 2);
+}
+
+void	push_chunks(t_pile **a, t_pile **b)
+{
+	int	pushed;
+	int	chunk;
+
+	pushed = 0;
+	chunk = chunk_size(pile_size(*a));
+	while (*a)
+	{
+		if ((*a)->index <= pushed)
+		{
+			push_col(b, a, "pb\n");
+			rotate_col(b, "rb\n");
+			pushed++;
+		}
+		else if ((*a)->index <= pushed + chunk)
+		{
+			push_col(b, a, "pb\n");
+			pushed++;
+		}
+		else
+			rotate_col(a, "ra\n");
+	}
+}
+
+void	push_back_max(t_pile **a, t_pile **b)
+{
+	int		pos;
+
+	while (*b)
+	{
+		pos = ft_position_index(*b, pile_size(*b) - 1);
+		bring_to_top(b, pos, "rb\n", "rrb\n");
+		push_col(a, b, "pa\n");
+	}
 }
 
 int	find_min(t_pile *pile)
@@ -112,7 +181,7 @@ void	sort_simple(t_pile **a, t_pile **b)
 	{
 		size = pile_size(*a);
 		min = find_min(*a);
-		min_pos = ft_position(*a, min);
+		min_pos = ft_position_value(*a, min);
 		if (min_pos <= size / 2)
 			while (min_pos-- > 0)
 				rotate_col(a, "ra\n");
@@ -127,8 +196,13 @@ void	sort_simple(t_pile **a, t_pile **b)
 
 void	sort_medium(t_pile **a, t_pile **b)
 {
-	(void)a;
-	(void)b;
+	if (pile_size(*a) <= 3)
+	{
+		sort_simple(a, b);
+		return ;
+	}
+	push_chunks(a, b);
+	push_back_max(a, b);
 }
 
 void	sort_complex(t_pile **a, t_pile **b)

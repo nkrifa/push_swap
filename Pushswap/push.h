@@ -66,12 +66,24 @@ void	sort_medium(t_pile **a, t_pile **b);
 void	sort_complex(t_pile **a, t_pile **b);
 void	sort_adaptive(t_pile **a, t_pile **b);
 
+int		find_min(t_pile *pile);
+int		ft_position_value(t_pile *pile, int min);
+int		ft_position_index(t_pile *pile, int index);
+void	bring_to_top(t_pile **pile, int pos, char *r, char *rr);
+int		ft_sqrt(int n);
+int		chunk_size(int size);
+void	push_chunks(t_pile **a, t_pile **b);
+void	push_back_max(t_pile **a, t_pile **b);
+
 //  ---------- debug (a retirer avant le rendu) ----------
 void	ft_debug_print(t_pile *a, t_pile *b, t_algo algo, int bench);
 void	ft_debug_sort(t_pile **a, t_pile **b);
 
 void	swap_col(t_pile **col, char *str);
 void	swap_both(t_pile **a, t_pile **b);
+t_pile	*ft_pile_pop(t_pile **col);
+void	ft_pileadd_front(t_pile **col, t_pile *new);
+void	push_col(t_pile **dest, t_pile **src, char *str);
 void	push_a(t_pile **a, t_pile **b);
 void	push_b(t_pile **a, t_pile **b);
 void	rotate_col(t_pile **col, char *str);
