@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 14:48:13 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 15:03:36 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 	sorts[SIMPLE] = sort_simple;
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;
-	sorts[ADAPTIVE] = sort_simple;
+	sorts[ADAPTIVE] = sort_adaptive;
 	sorts[algo](a, b);
 }
 
@@ -95,6 +95,11 @@ void	sort_complex(t_pile **a, t_pile **b)
 
 void	sort_adaptive(t_pile **a, t_pile **b)
 {
-	(void)a;
-	(void)b;
+	int		size;
+
+	size = pile_size(*a);
+	if (size <= 15)
+		sort_simple(a, b);
+	else
+		sort_medium(a, b);
 }
