@@ -16,7 +16,7 @@ CC			= cc
 CFLAGS		= -Wall -Wextra -Werror
 RM			= rm -f
 
-LIBFT_DIR	= ../Libft
+LIBFT_DIR	= ../libft
 PRINTF_DIR	= ../Printf
 GNL_DIR		= ../Gnl
 
