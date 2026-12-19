@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 00:15:57 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 04:54:02 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,20 +17,22 @@
 
 int	pile_size(t_pile *pile)
 {
-	int		i = 0;
+	int	i;
 
+	i = 0;
 	while (pile)
 	{
 		pile = pile->next;
 		i++;
 	}
-	return(i);
+	return (i);
 }
 
-int ft_position(t_pile *pile, int min)
+int	ft_position(t_pile *pile, int min)
 {
-	int 	pos = 0;
+	int	pos;
 
+	pos = 0;
 	while (pile && pile->value != min)
 	{
 		pos++;
@@ -39,9 +41,9 @@ int ft_position(t_pile *pile, int min)
 	return (pos);
 }
 
-int find_min(t_pile *pile)
+int	find_min(t_pile *pile)
 {
-	int min;
+	int	min;
 
 	min = pile->value;
 	while (pile)
@@ -63,7 +65,6 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;
 	sorts[ADAPTIVE] = sort_simple;
-	// sorts[ADAPTIVE] = sort_adaptive;
 	sorts[algo](a, b);
 }
 
@@ -113,27 +114,14 @@ void	sort_simple(t_pile **a, t_pile **b)
 		min_pos = ft_position(*a, min);
 		if (min_pos <= size / 2)
 			while (min_pos-- > 0)
-			{
 				rotate_col(a, "ra\n");
-				ft_debug_sort(a, b);
-			}
 		else
-			while (min_pos > 0)
-			{
+			while (min_pos++ < size)
 				reverse_rotate_col(a, "rra\n");
-				ft_debug_sort(a, b);
-				min_pos++;
-				if (min_pos == size)
-					min_pos = 0;
-			}
-		push_b(a,b);
-		ft_debug_sort(a, b);
+		push_b(a, b);
 	}
 	while (*b)
-	{
-		push_a(a,b);
-		ft_debug_sort(a, b);
-	}
+		push_a(a, b);
 }
 
 void	sort_medium(t_pile **a, t_pile **b)
@@ -144,13 +132,15 @@ void	sort_medium(t_pile **a, t_pile **b)
 
 void	sort_complex(t_pile **a, t_pile **b)
 {
-	int bit = 0;
-	int size = 0;
+	int	bit;
+	int	size;
 
-	while(!is_sorted(*a))
+	size = 0;
+	bit = 0;
+	while (!is_sorted(*a))
 	{
 		size = pile_size(*a);
-		while(size > 0)
+		while (size > 0)
 		{
 			if (((*a)->index >> bit) & 1)
 				rotate_col(a, "ra\n");
@@ -158,7 +148,7 @@ void	sort_complex(t_pile **a, t_pile **b)
 				push_b(a, b);
 			size--;
 		}
-		while(*b)
+		while (*b)
 			push_a(a, b);
 		bit += 1;
 	}
