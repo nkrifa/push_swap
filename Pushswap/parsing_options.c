@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_options.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 19:18:06 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/19 04:41:25 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 20:43:28 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

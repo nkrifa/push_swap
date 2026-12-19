@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 15:24:51 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 20:43:38 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push.h"
 
-void	run_sort(t_pile **a, t_pile **b, t_algo algo)
+void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 {
 	t_sort	sorts[ALGO_COUNT];
 
@@ -21,19 +21,19 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 	index_pile(*a);
 	if (pile_size(*a) <= 3)
 	{
-		ft_sort_three(a);
+		ft_sort_three(a, bench);
 		return ;
 	}
 	if (pile_size(*a) <= 5)
 	{
-		ft_sort_five(a, b);
+		ft_sort_five(a, b, bench);
 		return ;
 	}
 	sorts[SIMPLE] = sort_simple;
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;
 	sorts[ADAPTIVE] = sort_adaptive;
-	sorts[algo](a, b);
+	sorts[algo](a, b, bench);
 }
 
 void	index_pile(t_pile *pile)
@@ -69,7 +69,7 @@ int	is_sorted(t_pile *pile)
 	return (1);
 }
 
-void	sort_complex(t_pile **a, t_pile **b)
+void	sort_complex(t_pile **a, t_pile **b, t_bench *bench)
 {
 	int	bit;
 	int	size;
@@ -82,24 +82,24 @@ void	sort_complex(t_pile **a, t_pile **b)
 		while (size > 0)
 		{
 			if (((*a)->index >> bit) & 1)
-				rotate_pile(a, "ra\n");
+				rotate_pile(a, "ra\n", bench);
 			else
-				push_pile(b, a, "pb\n");
+				push_pile(b, a, "pb\n", bench);
 			size--;
 		}
 		while (*b)
-			push_pile(a, b, "pa\n");
+			push_pile(a, b, "pa\n", bench);
 		bit += 1;
 	}
 }
 
-void	sort_adaptive(t_pile **a, t_pile **b)
+void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench)
 {
 	int		size;
 
 	size = pile_size(*a);
 	if (size <= 15)
-		sort_simple(a, b);
+		sort_simple(a, b, bench);
 	else
-		sort_medium(a, b);
+		sort_medium(a, b, bench);
 }
