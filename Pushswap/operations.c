@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:21 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/18 01:24:23 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/18 22:25:05 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,16 +61,22 @@ void push_b(t_pile **a, t_pile **b)
     ft_printf("pb\n");
 }
 
+void rotate_col(t_pile **col, char *str)
+{
+    ft_pileadd_back(col,ft_pile_pop(col));
+    ft_printf("%s", str);
+}
+
 void rotate_b(t_pile **b)
 {
     ft_pileadd_back(b,ft_pile_pop(b));
-    ft_printf("rb\n");
+    ft_printf("rb");
 }
 
 void rotate_a(t_pile **a)
 {
     ft_pileadd_back(a,ft_pile_pop(a));
-    ft_printf("ra\n");
+    ft_printf("ra");
 }
 
 void rotate_both(t_pile **a, t_pile **b)
@@ -83,7 +89,7 @@ void reverse_rotate_col(t_pile **col, char *str)
 {
     t_pile	*last;
     t_pile  *before_last;
-    
+
     if (!*col || !(*col)->next)
         return ;
     before_last = (*col);
@@ -92,7 +98,7 @@ void reverse_rotate_col(t_pile **col, char *str)
     last = before_last->next;
     before_last->next = NULL;
     ft_pileadd_front(col, last);
-    ft_printf("%s\n", str);
+    ft_printf("%s", str);
 }
 
 void reverse_rotate_both(t_pile **a, t_pile **b)

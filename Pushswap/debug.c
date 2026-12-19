@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 21:00:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/16 21:00:00 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 00:18:24 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static char	*ft_algo_name(t_algo algo)
 	return ("INCONNU");
 }
 
-void	ft_debug_print(t_pile *a, t_algo algo, int bench)
+void	ft_debug_print(t_pile *a, t_pile *b, t_algo algo, int bench)
 {
 	int	size;
 
@@ -38,8 +38,44 @@ void	ft_debug_print(t_pile *a, t_algo algo, int bench)
 	size = 0;
 	while (a)
 	{
-		ft_printf(" [%d]", a->value);
+		ft_printf("[%d]", a->value);
 		a = a->next;
+		size++;
+	}
+	ft_printf("\ntaille: %d\n", size);
+	ft_printf("pile b (haut -> bas) :");
+	size = 0;
+	while (b)
+	{
+		ft_printf("[%d]", b->value);
+		b = b->next;
+		size++;
+	}
+	ft_printf("\ntaille: %d\n", size);
+}
+
+void	ft_debug_sort(t_pile **a, t_pile **b)
+{
+	t_pile	*tmp;
+	int		size;
+
+	size = 0;
+	tmp = *a;
+	ft_printf("pile a (haut -> bas) :");
+	while (tmp)
+	{
+		ft_printf("[%d]", tmp->value);
+		tmp = tmp->next;
+		size++;
+	}
+	ft_printf("\ntaille: %d\n", size);
+	ft_printf("pile b (haut -> bas) :");
+	size = 0;
+	tmp = *b;
+	while (tmp)
+	{
+		ft_printf("[%d]", tmp->value);
+		tmp = tmp->next;
 		size++;
 	}
 	ft_printf("\ntaille: %d\n", size);

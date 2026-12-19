@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 19:18:06 by colinelaure       #+#    #+#             */
-/*   Updated: 2026/12/16 20:27:24 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/18 22:31:57 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@ int	ft_check_options(char **params)
 			|| (!ft_strncmp(params[i], "--complex", n))
 			|| (!ft_strncmp(params[i], "--adaptive", n)))
 			i += 1;
-	}
-	return (i);
+		}
+		return (i);
 }
 
 int	ft_check_algo_complexity(char **params, int bench_bool)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/18 17:45:09 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 00:18:38 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,16 +66,18 @@ void	sort_complex(t_pile **a, t_pile **b);
 void	sort_adaptive(t_pile **a, t_pile **b);
 
 //  ---------- debug (a retirer avant le rendu) ----------
-void	ft_debug_print(t_pile *a, t_algo algo, int bench);
+void	ft_debug_print(t_pile *a, t_pile *b, t_algo algo, int bench);
+void	ft_debug_sort(t_pile **a, t_pile **b);
 
 void	swap_col(t_pile **col);
 void	swap_both(t_pile **a, t_pile **b);
 void	push_a(t_pile **a, t_pile **b);
 void	push_b(t_pile **a, t_pile **b);
-void	rotate_b(t_pile **b);
-void	rotate_a(t_pile **a);
+void	rotate_col(t_pile **col, char *str);
 void	rotate_both(t_pile **a, t_pile **b);
 void	reverse_rotate_col(t_pile **col, char *str);
 void	reverse_rotate_both(t_pile **a, t_pile **b);
+void	rotate_b(t_pile **b);
+void	rotate_a(t_pile **a);
 
 #endif
