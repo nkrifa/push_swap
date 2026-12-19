@@ -6,7 +6,7 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:26 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:20 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 23:46:45 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,9 @@ int	main(int ac, char **av)
 	disorder = ft_disorder(a);
 	(void)disorder;
 	run_sort(&a, &b, algo, &bench);
+	if (ft_check_bench(params))
+		print_bench(&bench, disorder);
+		
 	ft_free_tab(params);
 	ft_pileclear(&a);
 	ft_pileclear(&b);
