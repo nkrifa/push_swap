@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
+#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/19 15:48:21 by nkrifa           ###   ########.fr        #
+#    Updated: 2026/12/19 20:43:21 by colinelaure      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,6 +38,7 @@ SRCS		= main.c \
 			  debug.c \
 			  operations_0.c \
 			  operations_1.c \
+			  bench.c \
 
 GNL_SRCS	= $(GNL_DIR)/get_next_line.c \
 			  $(GNL_DIR)/get_next_line_utils.c

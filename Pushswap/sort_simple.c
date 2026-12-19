@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
+/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:12:01 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 15:30:02 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 20:43:37 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	find_min(t_pile *pile)
 	return (min);
 }
 
-void	sort_simple(t_pile **a, t_pile **b)
+void	sort_simple(t_pile **a, t_pile **b, t_bench *bench)
 {
 	int		min;
 	int		min_pos;
@@ -37,14 +37,14 @@ void	sort_simple(t_pile **a, t_pile **b)
 			break ;
 		if (pile_size(*a) <= 5)
 		{
-			ft_sort_five(a, b);
+			ft_sort_five(a, b, bench);
 			break ;
 		}
 		min = find_min(*a);
 		min_pos = ft_position_value(*a, min);
-		bring_to_top(a, min_pos, "ra\n", "rra\n");
-		push_pile(b, a, "pb\n");
+		bring_to_top(a, min_pos, "ra\n", "rra\n", bench);
+		push_pile(b, a, "pb\n", bench);
 	}
 	while (*b)
-		push_pile(a, b, "pa\n");
+		push_pile(a, b, "pa\n", bench);
 }
