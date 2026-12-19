@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
+#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/18 01:24:22 by colinelaure      ###   ########.fr        #
+#    Updated: 2026/12/19 13:15:12 by nkrifa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,9 @@ INCLUDES	= -I. -I$(LIBFT_DIR) -I$(PRINTF_DIR) -I$(GNL_DIR)
 
 SRCS		= main.c \
 			  sort.c \
+			  sort_utils.c \
+			  sort_simple.c \
+			  sort_medium.c \
 			  errors.c \
 			  parsing_options.c \
 			  parsing_numbers.c \
