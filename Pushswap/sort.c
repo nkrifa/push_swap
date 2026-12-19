@@ -6,11 +6,24 @@
 /*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 21:56:05 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 23:35:10 by colinelaure      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push.h"
+
+static void ft_strategy(t_algo algo, t_bench *bench)
+{
+	if (algo == SIMPLE)
+		bench->strategy = "Simple / O(n^2)";
+	else if (algo == MEDIUM)
+		bench->strategy = "Medium / O(n√n)";
+	else if (algo == COMPLEX)
+		bench->strategy = "Complex / O(n log n)";
+	else
+		bench->strategy = "Adaptive / O(n^2)";
+}
+
 
 void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 {
@@ -18,7 +31,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 
 	if (algo < SIMPLE || algo >= ALGO_COUNT || is_sorted(*a))
 		return ;
-	index_pile(*a);
+	ft_strategy(algo, bench);
 	if (pile_size(*a) <= 3)
 	{
 		ft_sort_three(a, bench);
