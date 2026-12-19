@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+         #
+#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/13 17:31:00 by nkrifa            #+#    #+#              #
-#    Updated: 2026/12/19 20:43:21 by colinelaure      ###   ########.fr        #
+#    Updated: 2026/12/20 00:20:43 by nkrifa           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,6 +30,7 @@ SRCS		= main.c \
 			  sort_utils.c \
 			  sort_simple.c \
 			  sort_medium.c \
+			  sort_complex.c \
 			  errors.c \
 			  parsing_options.c \
 			  parsing_numbers.c \

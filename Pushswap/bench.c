@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 15:28:43 by colauren          #+#    #+#             */
-/*   Updated: 2026/12/19 22:38:26 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 00:19:51 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,11 +39,12 @@ double	ft_disorder(t_pile *pile)
 	return (error / peer);
 }
 
-// reste a coder pour print bench 
-void    print_bench(t_bench *bench, double disorder)
+// reste a coder pour print bench
+void	print_bench(t_bench *bench)
 {
-        (void)bench;
-        (void)disorder;
+	(void)bench;
+	(void)bench->disorder;
+}
 
 //      // MODELE A PRINT //
 // [bench] disorder: 49.93%
@@ -51,4 +52,3 @@ void    print_bench(t_bench *bench, double disorder)
 // [bench] total_ops: 7997
 // [bench] sa: 0 sb: 0 ss: 0 pa: 500 pb: 500
 // [bench] ra: 4840 rb: 1098 rr: 0 rra: 0 rrb: 1059 rrr: 0
-}

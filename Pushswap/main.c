@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:26 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 22:26:12 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 00:26:52 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ int	main(int ac, char **av)
 	t_pile	*a;
 	t_pile	*b;
 	char	**params;
-	double	disorder;
 
 	if (ac == 1)
 		return (0);
@@ -28,12 +27,10 @@ int	main(int ac, char **av)
 	ft_bzero(&bench, sizeof(t_bench));
 	params = ft_copy_without_first(av, ac);
 	ft_parsing(params, &a, &algo);
-	disorder = ft_disorder(a);
-	(void)disorder;
+	bench.disorder = ft_disorder(a);
 	run_sort(&a, &b, algo, &bench);
 	if (ft_check_bench(params))
-		print_bench(&bench, disorder);
-		
+		print_bench(&bench);
 	ft_free_tab(params);
 	ft_pileclear(&a);
 	ft_pileclear(&b);

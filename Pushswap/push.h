@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 22:56:40 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 00:20:02 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ typedef struct s_bench
 	int		count[11];
 	int		total;
 	char	*strategy;
+	double	disorder;
 }	t_bench;
 
 typedef enum e_algo
@@ -84,7 +85,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench);
 void	index_pile(t_pile *pile);
 int		is_sorted(t_pile *pile);
 double	ft_disorder(t_pile *pile);
-void	print_bench(t_bench *bench, double disorder);
+void	print_bench(t_bench *bench);
 void	sort_complex(t_pile **a, t_pile **b, t_bench *bench);
 void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench);
 
