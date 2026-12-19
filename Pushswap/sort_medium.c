@@ -33,18 +33,18 @@ void	push_chunks(t_pile **a, t_pile **b)
 	{
 		if ((*a)->index <= pushed)
 		{
-			push_col(b, a, "pb\n");
+			push_pile(b, a, "pb\n");
 			if ((*b)->next)
-				rotate_col(b, "rb\n");
+				rotate_pile(b, "rb\n");
 			pushed++;
 		}
 		else if ((*a)->index <= pushed + chunk)
 		{
-			push_col(b, a, "pb\n");
+			push_pile(b, a, "pb\n");
 			pushed++;
 		}
 		else
-			rotate_col(a, "ra\n");
+			rotate_pile(a, "ra\n");
 	}
 }
 
@@ -56,7 +56,7 @@ void	push_back_max(t_pile **a, t_pile **b)
 	{
 		pos = ft_position_index(*b, pile_size(*b) - 1);
 		bring_to_top(b, pos, "rb\n", "rrb\n");
-		push_col(a, b, "pa\n");
+		push_pile(a, b, "pa\n");
 	}
 }
 

@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 15:03:36 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 15:24:51 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,13 +82,13 @@ void	sort_complex(t_pile **a, t_pile **b)
 		while (size > 0)
 		{
 			if (((*a)->index >> bit) & 1)
-				rotate_col(a, "ra\n");
+				rotate_pile(a, "ra\n");
 			else
-				push_b(a, b);
+				push_pile(b, a, "pb\n");
 			size--;
 		}
 		while (*b)
-			push_a(a, b);
+			push_pile(a, b, "pa\n");
 		bit += 1;
 	}
 }

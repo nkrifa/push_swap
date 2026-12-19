@@ -20,12 +20,12 @@ void	bring_to_top(t_pile **pile, int pos, char *r, char *rr)
 	if (pos <= size / 2)
 	{
 		while (pos-- > 0)
-			rotate_col(pile, r);
+			rotate_pile(pile, r);
 	}
 	else
 	{
 		while (pos++ < size)
-			reverse_rotate_col(pile, rr);
+			reverse_rotate_pile(pile, rr);
 	}
 }
 
@@ -69,12 +69,12 @@ void	ft_sort_three(t_pile **a)
 		second = (*a)->next->value;
 		third = (*a)->next->next->value;
 		if (first > second && first > third)
-			rotate_col(a, "ra\n");
+			rotate_pile(a, "ra\n");
 		else if (second > first && second > third)
-			reverse_rotate_col(a, "rra\n");
+			reverse_rotate_pile(a, "rra\n");
 	}
 	if ((*a)->value > (*a)->next->value)
-		swap_col(a, "sa\n");
+		swap_pile(a, "sa\n");
 }
 
 void	ft_sort_five(t_pile **a, t_pile **b)
@@ -85,12 +85,12 @@ void	ft_sort_five(t_pile **a, t_pile **b)
 	if (size == 5)
 	{
 		bring_to_top(a, ft_position_value(*a, find_min(*a)), "ra\n", "rra\n");
-		push_col(b, a, "pb\n");
+		push_pile(b, a, "pb\n");
 	}
 	bring_to_top(a, ft_position_value(*a, find_min(*a)), "ra\n", "rra\n");
-	push_col(b, a, "pb\n");
+	push_pile(b, a, "pb\n");
 	ft_sort_three(a);
 	if (size == 5)
-		push_col(a, b, "pa\n");
-	push_col(a, b, "pa\n");
+		push_pile(a, b, "pa\n");
+	push_pile(a, b, "pa\n");
 }
