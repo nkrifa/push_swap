@@ -61,6 +61,7 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo)
 
 	if (algo < SIMPLE || algo >= ALGO_COUNT)
 		return ;
+	index_pile(*a);
 	sorts[SIMPLE] = sort_simple;
 	sorts[MEDIUM] = sort_medium;
 	sorts[COMPLEX] = sort_complex;
@@ -94,7 +95,7 @@ int	is_sorted(t_pile *pile)
 {
 	while (pile && pile->next)
 	{
-		if (pile > pile->next)
+		if (pile->value > pile->next->value)
 			return (0);
 		pile = pile->next;
 	}

@@ -59,6 +59,7 @@ t_pile	*ft_pilenew(int value);
 void	ft_pileadd_back(t_pile **a, t_pile *new);
 void	ft_pileclear(t_pile **lst);
 
+int		is_sorted(t_pile *pile);
 void	run_sort(t_pile **a, t_pile **b, t_algo algo);
 void	sort_simple(t_pile **a, t_pile **b);
 void	sort_medium(t_pile **a, t_pile **b);
