@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:10:24 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 14:39:22 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/19 22:56:57 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	ft_position_index(t_pile *pile, int index)
 	return (pos);
 }
 
-int	ft_position_value(t_pile *pile, int min)
+int	ft_position_val(t_pile *pile, int min)
 {
 	int	pos;
 
@@ -69,12 +69,12 @@ void	ft_sort_three(t_pile **a, t_bench *bench)
 		second = (*a)->next->value;
 		third = (*a)->next->next->value;
 		if (first > second && first > third)
-			rotate_pile(a, "ra\n", bench);
+			rotate_pile(a, "ra", bench);
 		else if (second > first && second > third)
-			reverse_rotate_pile(a, "rra\n", bench);
+			reverse_rotate_pile(a, "rra", bench);
 	}
 	if ((*a)->value > (*a)->next->value)
-		swap_pile(a, "sa\n", bench);
+		swap_pile(a, "sa", bench);
 }
 
 void	ft_sort_five(t_pile **a, t_pile **b, t_bench *bench)
@@ -84,13 +84,13 @@ void	ft_sort_five(t_pile **a, t_pile **b, t_bench *bench)
 	size = pile_size(*a);
 	if (size == 5)
 	{
-		bring_to_top(a, ft_position_value(*a, find_min(*a)), "ra\n", "rra\n", bench);
-		push_pile(b, a, "pb\n", bench);
+		bring_to_top(a, ft_position_val(*a, find_min(*a)), "ra", "rra", bench);
+		push_pile(b, a, "pb", bench);
 	}
-	bring_to_top(a, ft_position_value(*a, find_min(*a)), "ra\n", "rra\n", bench);
-	push_pile(b, a, "pb\n", bench);
+	bring_to_top(a, ft_position_val(*a, find_min(*a)), "ra", "rra", bench);
+	push_pile(b, a, "pb", bench);
 	ft_sort_three(a, bench);
 	if (size == 5)
-		push_pile(a, b, "pa\n", bench);
-	push_pile(a, b, "pa\n", bench);
+		push_pile(a, b, "pa", bench);
+	push_pile(a, b, "pa", bench);
 }

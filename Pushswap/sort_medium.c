@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:07:14 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:35 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:53:29 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,18 @@ void	push_chunks(t_pile **a, t_pile **b, t_bench *bench)
 	{
 		if ((*a)->index <= pushed)
 		{
-			push_pile(b, a, "pb\n", bench);
+			push_pile(b, a, "pb", bench);
 			if ((*b)->next)
-				rotate_pile(b, "rb\n", bench);
+				rotate_pile(b, "rb", bench);
 			pushed++;
 		}
 		else if ((*a)->index <= pushed + chunk)
 		{
-			push_pile(b, a, "pb\n", bench);
+			push_pile(b, a, "pb", bench);
 			pushed++;
 		}
 		else
-			rotate_pile(a, "ra\n", bench);
+			rotate_pile(a, "ra", bench);
 	}
 }
 
@@ -55,8 +55,8 @@ void	push_back_max(t_pile **a, t_pile **b, t_bench *bench)
 	while (*b)
 	{
 		pos = ft_position_index(*b, pile_size(*b) - 1);
-		bring_to_top(b, pos, "rb\n", "rrb\n", bench);
-		push_pile(a, b, "pa\n", bench);
+		bring_to_top(b, pos, "rb", "rrb", bench);
+		push_pile(a, b, "pa", bench);
 	}
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 15:42:03 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:23 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:52:43 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,14 @@
 
 void	print_op(char *str, t_bench *bench)
 {
-	const char *name[11] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n", "ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
-	int	i;
+	int			i;
+	const char	*name[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
+		"rb", "rr", "rra", "rrb", "rrr"};
 
-	if(!str || !*str)
-		return;
-	ft_putstr_fd(str,1);
+	if (!str || !*str)
+		return ;
+	ft_putstr_fd(str, 1);
+	ft_putstr_fd("\n", 1);
 	bench->total++;
 	i = 0;
 	while (i < 11)
@@ -29,7 +31,6 @@ void	print_op(char *str, t_bench *bench)
 		i++;
 	}
 }
-
 
 void	swap_pile(t_pile **pile, char *str, t_bench *bench)
 {
@@ -50,7 +51,7 @@ void	swap_both(t_pile **a, t_pile **b, t_bench *bench)
 {
 	swap_pile(a, "", bench);
 	swap_pile(b, "", bench);
-	print_op("ss\n", bench);
+	print_op("ss", bench);
 }
 
 void	push_pile(t_pile **dest, t_pile **src, char *str, t_bench *bench)

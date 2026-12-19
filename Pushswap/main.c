@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: colinelaurent <colinelaurent@student.42    +#+  +:+       +#+        */
+/*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 14:41:26 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 20:43:20 by colinelaure      ###   ########.fr       */
+/*   Updated: 2026/12/19 22:26:12 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 int	main(int ac, char **av)
 {
 	t_algo	algo;
+	t_bench	bench;
 	t_pile	*a;
 	t_pile	*b;
 	char	**params;
-	double disorder;
-	t_bench	bench;
+	double	disorder;
 
 	if (ac == 1)
 		return (0);
