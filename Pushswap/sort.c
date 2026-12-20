@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 00:30:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/20 00:09:38 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 06:08:21 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,17 +50,19 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 
 void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench)
 {
-	int		size;
-
-	size = pile_size(*a);
-	if (size <= 15)
+	if (bench->disorder < 0.2)
 	{
 		sort_simple(a, b, bench);
-		bench->strategy = "Adaptive / O(n^2)";
+		bench->strategy = "Adaptive / O(n)";
 	}
-	else
+	else if (bench->disorder >= 0.2 && bench->disorder < 0.5)
 	{
 		sort_medium(a, b, bench);
 		bench->strategy = "Adaptive / O(n√n)";
+	}
+	else
+	{
+		sort_complex(a, b, bench);
+		bench->strategy = "Adaptive / O(n log n)";
 	}
 }
