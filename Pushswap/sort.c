@@ -28,9 +28,9 @@ void	run_sort(t_pile **a, t_pile **b, t_algo algo, t_bench *bench)
 {
 	t_sort	sorts[ALGO_COUNT];
 
+	ft_strategy(algo, bench);
 	if (algo < SIMPLE || algo >= ALGO_COUNT || is_sorted(*a))
 		return ;
-	ft_strategy(algo, bench);
 	if (pile_size(*a) <= 3)
 	{
 		ft_sort_three(a, bench);
