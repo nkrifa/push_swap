@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 15:28:43 by colauren          #+#    #+#             */
-/*   Updated: 2026/12/20 00:19:51 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 05:16:45 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,16 +39,40 @@ double	ft_disorder(t_pile *pile)
 	return (error / peer);
 }
 
-// reste a coder pour print bench
-void	print_bench(t_bench *bench)
+static void	print_disorder(double disorder)
 {
-	(void)bench;
-	(void)bench->disorder;
+	int	percent;
+
+	percent = (int)(disorder * 10000 + 0.5);
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putnbr_fd(percent / 100, 2);
+	ft_putchar_fd('.', 2);
+	ft_putchar_fd(percent % 100 / 10 + '0', 2);
+	ft_putchar_fd(percent % 10 + '0', 2);
+	ft_putstr_fd("%\n", 2);
 }
 
-//      // MODELE A PRINT //
-// [bench] disorder: 49.93%
-// [bench] strategy: Adaptive / O(n√n)
-// [bench] total_ops: 7997
-// [bench] sa: 0 sb: 0 ss: 0 pa: 500 pb: 500
-// [bench] ra: 4840 rb: 1098 rr: 0 rra: 0 rrb: 1059 rrr: 0
+void	print_bench(t_bench *bench)
+{
+	const char	*name[11] = {"sa", "sb", "ss", "pa", "pb", "ra",
+		"rb", "rr", "rra", "rrb", "rrr"};
+	int			i;
+
+	print_disorder(bench->disorder);
+	ft_putstr_fd("[bench] strategy: ", 2);
+	ft_putstr_fd(bench->strategy, 2);
+	ft_putstr_fd("\n[bench] total_ops: ", 2);
+	ft_putnbr_fd(bench->total, 2);
+	i = 0;
+	while (i < 11)
+	{
+		if (i == 0 || i == 5)
+			ft_putstr_fd("\n[bench]", 2);
+		ft_putchar_fd(' ', 2);
+		ft_putstr_fd((char *)name[i], 2);
+		ft_putstr_fd(": ", 2);
+		ft_putnbr_fd(bench->count[i], 2);
+		i++;
+	}
+	ft_putchar_fd('\n', 2);
+}
