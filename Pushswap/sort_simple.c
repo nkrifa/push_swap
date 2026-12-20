@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:12:01 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 22:56:45 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 04:03:13 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	sort_simple(t_pile **a, t_pile **b, t_bench *bench)
 		}
 		min = find_min(*a);
 		min_pos = ft_position_val(*a, min);
-		bring_to_top(a, min_pos, "ra", "rra", bench);
+		bring_to_top(a, min_pos, "a", bench);
 		push_pile(b, a, "pb", bench);
 	}
 	while (*b)

@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 13:07:14 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/19 22:53:29 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 04:03:32 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ void	push_back_max(t_pile **a, t_pile **b, t_bench *bench)
 	while (*b)
 	{
 		pos = ft_position_index(*b, pile_size(*b) - 1);
-		bring_to_top(b, pos, "rb", "rrb", bench);
+		bring_to_top(b, pos, "b", bench);
 		push_pile(a, b, "pa", bench);
 	}
 }

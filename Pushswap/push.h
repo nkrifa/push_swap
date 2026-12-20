@@ -6,7 +6,7 @@
 /*   By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:31:00 by nkrifa            #+#    #+#             */
-/*   Updated: 2026/12/20 00:20:02 by nkrifa           ###   ########.fr       */
+/*   Updated: 2026/12/20 04:02:42 by nkrifa           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ void	print_bench(t_bench *bench);
 void	sort_complex(t_pile **a, t_pile **b, t_bench *bench);
 void	sort_adaptive(t_pile **a, t_pile **b, t_bench *bench);
 
-void	bring_to_top(t_pile **pile, int pos, char *r, char *rr, t_bench *bench);
+void	bring_to_top(t_pile **pile, int pos, char *pile_name, t_bench *bench);
 int		ft_position_index(t_pile *pile, int index);
 int		ft_position_val(t_pile *pile, int min);
 void	ft_sort_three(t_pile **a, t_bench *bench);
